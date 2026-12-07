@@ -142,7 +142,8 @@ There are exactly **two update moments**, and neither is periodic while containe
    the vendor CDN (needs internet, some via proxy) or import vendored files from `vendor/`
    (works offline). The database is **frozen into the image**.
 2. **Container start** (entrypoint scripts): best-effort refresh attempt, never fatal:
-   - clamav: `freshclam` (direct internet; falls back to vendored CVDs),
+    - clamav: `freshclam` (direct internet; falls back to vendored CVDs) + third-party packs
+      (`clamav-sanesecurity.sh`, 2 h loop, best-effort - Sanesecurity + Interserver sigs),
    - drweb: update + demo-license heal loop (every 5 min re-checks license, refetches if gone),
    - kes: `kesl-control --update` with 900 s cap (`UPDATE_EXECUTE=no` at build),
    - eset: `eset-update.sh` at start (needs a valid license),
