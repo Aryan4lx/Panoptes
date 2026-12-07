@@ -33,6 +33,23 @@ docker run --rm --entrypoint sh panoptes-scanner-clamav:local -c '
   for f in *.hdb *.ndb *.ldb; do echo "$f $(grep -c "Win\|W32" $f) win / $(grep -ci "unix\|linux\|elf" $f) unix"; done'
 ```
 
+## ClamAV third-party signature packs (added 2026-12-07)
+
+The clamav engine additionally loads free third-party signature sets fetched into `/var/lib/clamav`
+alongside the official CVDs:
+
+- **Sanesecurity** (18 DBs: phishing/scam/junk-URL, spam image/attachment, rogue/malwarehash,
+  badmacro/spear/lott/shelter packs plus filetypes + whitelist) - upstream updates several times
+  a day; we refresh every 2 h from a public mirror.
+- **Interserver** (`interserver256.hdb`, `shell.ldb`, `whitelist.fp`) - free supplemental
+  hash/shell/whitelist DBs.
+
+These packs focus on email/phishing/web-threat patterns that base ClamAV under-covers and add
+roughly a million signatures on top of the official DBs. Updater: `clamav-sanesecurity.sh`
+(best-effort - a mirror hiccup never takes the engine down). False-positive suspect? Sig names
+start with `Sanesecurity` / `Sane` (Sanesecurity DBs) or `Interserver` / shell-pattern names
+(Interserver DBs) - report upstream, do not edit the DBs locally.
+
 ## Windows Defender (loadlibrary) - Windows engine by construction
 
 This engine **is** Windows Defender's `mpengine.dll` running on Linux. Its whole signature set
