@@ -4,7 +4,12 @@ services:
     restart: on-failure
     mem_limit: 256m
     volumes:
-    - redis:/data
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
   mongodb:
     image: mongo:4
@@ -12,6 +17,11 @@ services:
     mem_limit: 1g
     volumes:
       - mongodb:/data
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   # See https://github.com/hashicorp/consul/blob/master/demo/docker-compose-cluster/docker-compose.yml
   # for a production-ready config.
@@ -20,6 +30,11 @@ services:
     restart: on-failure
     mem_limit: 256m
     command: consul agent -dev -log-level=info -client=0.0.0.0
+    healthcheck:
+      test: ["CMD", "consul", "members"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
   ui:
     image: panoptes-ui:local

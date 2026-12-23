@@ -136,7 +136,12 @@ API / Scanner configuration is via environment variables (see `MalwareMultiScan.
 | `REDIS_ADDRESS` | `localhost:6379` | Redis address for the Hangfire job queue |
 | `CONSUL_ADDRESS` | `http://localhost:8500` | Consul for scanner service discovery |
 | `WORKER_COUNT` | `1` | scan workers per scanner container |
-| `PANOPTES_TIMEOUT` | `120` | seconds before a scan result is marked TIMEOUT |
+| `FILE_SIZE_LIMIT` | `52428800` | max upload size in bytes (also caps scanner downloads) |
+| `PANOPTES_TIMEOUT` | `960` | seconds before a queued engine entry with no result is marked failed (timeout) |
+| `PANOPTES_DEDUP_HOURS` | `24` | window in hours for returning an existing scan of the same SHA-256 (0 disables dedup) |
+| `PANOPTES_RETENTION_DAYS` | `0` | delete scan results and stored samples older than N days (0 keeps them forever) |
+| `PANOPTES_ALLOW_PRIVATE_URLS` | unset | set to `1` to allow URL scans/callbacks to private/loopback addresses (blocked by default) |
+| `PANOPTES_DASHBOARD_TOKEN` | unset | when set, `/jobs` requires this token (`X-Panoptes-Dashboard-Token` header or `?token=`) |
 | `PANOPTES_UPDATE_ATTEMPTS` | `6` | database-update retries at engine startup |
 | `PANOPTES_DEBIAN_MIRROR` | `https://deb.debian.org` | Debian mirror for apt during image builds (pass through to the base image build and engine builds) |
 | `PANOPTES_DEBIAN_SECURITY_MIRROR` | `https://deb.debian.org` | Debian security mirror, same usage |
