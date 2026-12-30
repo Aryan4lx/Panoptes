@@ -102,7 +102,7 @@ services:
   clamav-scanner:
     image: panoptes-scanner-clamav:local
     restart: on-failure
-    mem_limit: 1g
+    mem_limit: 2g
     profiles: ["clamav"]
     depends_on:
       - dummy-scanner
