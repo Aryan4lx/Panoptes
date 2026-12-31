@@ -10,3 +10,16 @@ build.log
 
 docs/superpowers/
 .env
+
+# internal agent/dev docs - never publish
+AGENTS.md
+GLOSSARY.md
+GLOSSARY-MAP.md
+DESIGN.md
+PRODUCT.md
+.agents/
+.scratch/
+docs/adr/
+docs/agents/
+docs/spikes/
+docs/research/
